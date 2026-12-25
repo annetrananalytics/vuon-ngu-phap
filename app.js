@@ -1,3 +1,4 @@
+'use strict';
 {
 const $=(s,r=document)=>r.querySelector(s),app=$('#app');
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';');
@@ -29,9 +30,9 @@ function use(st){offKids?.();offD?.();store=st;kid='';S=fresh();D=[];let firstTi
  if(st.cloud){box('load','<h2>Đang mở cổng vườn…</h2><p id="lw" aria-live="polite"></p>');setTimeout(()=>{if(firstTime&&store===st&&$('#lw'))$('#lw').textContent='Đã đăng nhập, nhưng chưa nối được với nơi lưu tiến độ. Ba mẹ kiểm tra mạng rồi tải lại trang. Nếu vẫn vậy, người quản trị xem lại phần Firestore trong Firebase đã bấm Create database chưa.'},10000)}
  offKids=st.watch((l,cache)=>{kids=l.sort((a,b)=>(a.made||0)-(b.made||0));
   if(firstTime&&cache&&!l.length&&navigator.onLine)return;
-  if(firstTime){firstTime=false;l.length?open(l[0].id):addKid();return}
-  if(kid&&!l.length){kid='';offD?.();addKid()}else if(!kid&&l.length)open(l[0].id);else if(where==='home'&&adopt())home()},e=>{fail(e);where==='load'||where==='login'?loginPage(warn):0})}
-function open(id){const k=kids.find(x=>x.id===id);if(!k)return addKid();offD?.();kid=id;S={...fresh(),...clone(k)};delete S.id;S.draft=ls.get('nhap:'+id,null);D=[];
+  if(firstTime){firstTime=false;l.length?moVuon(l[0].id):addKid();return}
+  if(kid&&!l.length){kid='';offD?.();addKid()}else if(!kid&&l.length)moVuon(l[0].id);else if(where==='home'&&adopt())home()},e=>{fail(e);where==='load'||where==='login'?loginPage(warn):0})}
+function moVuon(id){const k=kids.find(x=>x.id===id);if(!k)return addKid();offD?.();kid=id;S={...fresh(),...clone(k)};delete S.id;S.draft=ls.get('nhap:'+id,null);D=[];
  offD=store.diary(id,d=>{D=clone(d).sort((a,b)=>b.t-a.t);if(where==='diary')diary()},fail);home()}
 
 /* ---------- Âm thanh ---------- */
@@ -122,7 +123,7 @@ function addKid(){
  <details class="sec"><summary>Con đã có vườn từ trước?</summary><p>Ở bản cũ, ba mẹ vào Góc của ba mẹ (hoặc Góc của mẹ), bấm "Lấy bản sao lưu", rồi dán vào đây.</p><label for="bu">Bản sao lưu<textarea id="bu" rows="3"></textarea></label><button id="im">Chuyển vườn cũ sang</button></details>${footer()}`);wire();
  if($('#mv'))$('#mv').onclick=()=>{const d=guest.all().diary[old[0]]||[],x=strip(old[1]);make({...fresh(),...x},d);guest.del(old[0]).catch(()=>{})};
  $('#ks').onclick=e=>{const b=e.target.closest('[data-k]');if(!b)return;k=b.dataset.k;app.querySelectorAll('[data-k]').forEach(x=>{x.classList.toggle('yes',x===b);x.setAttribute('aria-pressed',x===b)})};
- const make=(x,d)=>{const id=newId();x.made=Date.now();x.t=Date.now();kids=[{id,...x}];store.put(id,strip(x)).catch(fail);d.forEach(e=>store.putD(id,e).catch(fail));open(id)};
+ const make=(x,d)=>{const id=newId();x.made=Date.now();x.t=Date.now();kids=[{id,...x}];store.put(id,strip(x)).catch(fail);d.forEach(e=>store.putD(id,e).catch(fail));moVuon(id)};
  $('#ok').onclick=()=>{const n=$('#kn').value.trim();if(!n){$('#am').textContent='Con điền tên gọi của mình nhé.';$('#kn').focus();return}make({...fresh(),name:cap(n),pet:{kind:k,name:cap($('#pn').value.trim()||'Ruby')},skin:k==='iguana'?2:0},[])};
  $('#im').onclick=()=>{try{const o=readBackup($('#bu').value.trim());make(o.S,o.D)}catch{$('#am').textContent='Bản sao lưu chưa đúng. Ba mẹ chép lại toàn bộ nhé.'}}}
 
@@ -242,6 +243,6 @@ function mom(){
 
 /* ---------- Khởi động ---------- */
 (async()=>{
- if(typeof firebaseConfig!=='undefined'&&firebaseConfig.projectId)try{const m=await import('./cloud.js?v=4');cloud=await m.connect(firebaseConfig);cloud.onUser(u=>{const same=user?.uid===u?.uid;user=u;if(u){if(!same||!store?.cloud)use(cloud.store)}else if(store!==guest)loginPage()});return}catch(e){console.warn(e);cloud=null}
+ if(typeof firebaseConfig!=='undefined'&&firebaseConfig.projectId)try{const m=await import('./cloud.js?v=5');cloud=await m.connect(firebaseConfig);cloud.onUser(u=>{const same=user?.uid===u?.uid;user=u;if(u){if(!same||!store?.cloud)use(cloud.store)}else if(store!==guest)loginPage()});return}catch(e){console.warn(e);cloud=null}
  loginPage()})();
 }
