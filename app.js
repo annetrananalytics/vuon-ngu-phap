@@ -113,7 +113,7 @@ function wire(){
  if($('#lo'))$('#lo').onclick=async()=>{$('#lm').textContent='Đang gửi nốt tiến độ…';try{await cloud.logout();location.reload()}catch{if($('#lm'))$('#lm').textContent='Máy đang mất mạng, còn tiến độ chưa gửi. Con nối mạng rồi đăng xuất nhé.'}}}
 function account(){music(false);page('account',`<h1>Tài khoản</h1><div class="sec"><h2>Chuyển vườn cũ sang</h2><p>Dán bản sao lưu vào đây. Vườn cũ sẽ thay vườn đang có trên tài khoản này.</p><label for="bu">Bản sao lưu<textarea id="bu" rows="3"></textarea></label><div class="row"><button id="im">Chuyển vườn cũ sang</button><span id="bm" aria-live="polite"></span></div></div>${footer()}`);wire();$('#im').onclick=nap}
 function nap(){try{const o=readBackup($('#bu').value.trim());S={...o.S,made:S.made||Date.now()};save();o.D.forEach(saveDiary);home()}catch{$('#bm').textContent='Bản sao lưu chưa đúng, chưa thay đổi gì. Ba mẹ chép lại toàn bộ nhé.'}}
-const BAN='Phiên bản 6';
+const BAN='Phiên bản 7';
 const newId=()=>'vuon';
 /* Đọc bản sao lưu, bỏ những phần không đúng dạng */
 const readBackup=t=>{const o=JSON.parse(t);if(o?.S?.v!==1||!Array.isArray(o.D))throw 0;return{S:{...fresh(),...strip(o.S),name:String(o.S.name||'Bé').slice(0,20)},D:o.D.filter(e=>e&&typeof e.x==='string'&&/^[\w-]{1,40}$/.test(e.id)).map(e=>({id:e.id,t:+e.t||0,p:String(e.p||''),q:String(e.q||'').slice(0,200),x:e.x.slice(0,900),c:String(e.c||'').slice(0,200)}))}};
@@ -222,7 +222,7 @@ function diary(){music(false);page('diary',`<h1>Nhật ký khu vườn</h1><h3>M
  app.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>{S.skin=+b.dataset.c;save();diary()})}
 
 /* ---------- Góc của ba mẹ ---------- */
-function gate(){music(false);const a=12+Math.floor(Math.random()*8),b=6+Math.floor(Math.random()*3);page('gate',`<h2>Góc của ba mẹ</h2><label for="g">Ba mẹ tính giúp: ${a} × ${b} = ?<input id="g" inputmode="numeric" autocomplete="off"></label><div class="row"><button class="go" id="ok">Mở</button></div><p id="m" aria-live="polite"></p>`);const f=()=>+$('#g').value===a*b?mom():$('#m').textContent='Chưa đúng, ba mẹ thử lại nhé.';$('#ok').onclick=f;$('#g').onkeydown=e=>e.key==='Enter'&&f();$('#g').focus()}
+function gate(){music(false);const a=12+Math.floor(Math.random()*8),b=6+Math.floor(Math.random()*3);page('gate',`<h2>Góc của ba mẹ</h2><label for="g">Ba mẹ tính giúp: ${a} × ${b} = ?<input id="g" inputmode="numeric" autocomplete="off"></label><div class="row"><button class="go" id="ok">Mở</button></div><p id="m" aria-live="polite"></p>`);const f=()=>+$('#g').value===a*b?mom():$('#m').textContent='Chưa đúng, ba mẹ thử lại nhé.';$('#ok').onclick=f;$('#g').onkeydown=e=>{if(e.key==='Enter')f()};$('#g').focus()}
 function mom(){
  const er=Object.entries(S.err).filter(([k])=>k!=='other').sort((a,b)=>b[1]-a[1]).slice(0,3),mx=er[0]?.[1]||1;
  page('mom',`<h1>Góc của ba mẹ</h1><div class="fb y"><small>Việc nhỏ hôm nay, dưới 3 phút</small><p>${MOM[day()%MOM.length]}</p></div>
@@ -246,6 +246,6 @@ function mom(){
 
 /* ---------- Khởi động ---------- */
 (async()=>{
- if(typeof firebaseConfig!=='undefined'&&firebaseConfig.projectId)try{const m=await import('./cloud.js?v=6');cloud=await m.connect(firebaseConfig);cloud.onUser(u=>{const same=user?.uid===u?.uid;user=u;if(u){if(!same||!store?.cloud)use(cloud.store)}else if(store!==guest)loginPage()});return}catch(e){console.warn(e);cloud=null}
+ if(typeof firebaseConfig!=='undefined'&&firebaseConfig.projectId)try{const m=await import('./cloud.js?v=7');cloud=await m.connect(firebaseConfig);cloud.onUser(u=>{const same=user?.uid===u?.uid;user=u;if(u){if(!same||!store?.cloud)use(cloud.store)}else if(store!==guest)loginPage()});return}catch(e){console.warn(e);cloud=null}
  loginPage()})();
 }
