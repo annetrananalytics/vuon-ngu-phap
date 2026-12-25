@@ -26,6 +26,7 @@ const saveDiary=e=>{const i=D.findIndex(x=>x.id===e.id);i<0?D.unshift(e):D[i]=e;
 /* Máy khác vừa học xong thì nhận bản mới hơn, chỉ khi con đang ở vườn */
 const adopt=()=>{const r=kids.find(k=>k.id===kid);if(r&&r.t>S.t){S={...fresh(),...clone(r)};delete S.id;return true}};
 function use(st){offKids?.();offD?.();store=st;kid='';S=fresh();D=[];let firstTime=true;
+ if(st.cloud){box('load','<h2>Đang mở cổng vườn…</h2><p id="lw" aria-live="polite"></p>');setTimeout(()=>{if(firstTime&&store===st&&$('#lw'))$('#lw').textContent='Đã đăng nhập, nhưng chưa nối được với nơi lưu tiến độ. Ba mẹ kiểm tra mạng rồi tải lại trang. Nếu vẫn vậy, người quản trị xem lại phần Firestore trong Firebase đã bấm Create database chưa.'},10000)}
  offKids=st.watch((l,cache)=>{kids=l.sort((a,b)=>(a.made||0)-(b.made||0));
   if(firstTime&&cache&&!l.length&&navigator.onLine)return;
   if(firstTime){firstTime=false;l.length?open(l[0].id):addKid();return}
@@ -104,7 +105,7 @@ function loginPage(note=''){
  $('#gs').onclick=()=>use(guest);
  if($('#cp'))$('#cp').onclick=async()=>{try{await navigator.clipboard.writeText(location.href.split('#')[0]);$('#cp').textContent='Đã chép'}catch{$('#cp').textContent='Ba mẹ nhấn giữ địa chỉ để chép'}};
  if($('#gg'))$('#gg').onclick=async()=>{const m=x=>{$('#lm').className='bug';$('#lm').textContent=x};if(!$('#ag').checked)return m('Con nhờ ba mẹ đọc và đánh dấu vào ô đồng ý trước nhé.');ls.set('dongY',true);
-  try{await cloud.login()}catch(e){console.warn(e);if(where!=='login')return;m({'auth/popup-closed-by-user':'Cửa sổ đăng nhập đã đóng. Con bấm lại khi sẵn sàng.','auth/cancelled-popup-request':'Cửa sổ đăng nhập đã đóng. Con bấm lại khi sẵn sàng.','auth/popup-blocked':'Trình duyệt chặn cửa sổ đăng nhập. Ba mẹ cho phép cửa sổ bật lên rồi bấm lại.','auth/unauthorized-domain':'Địa chỉ trang này chưa được thêm vào Authorized domains của Firebase.','auth/operation-not-allowed':'Firebase chưa bật đăng nhập bằng Google.','auth/configuration-not-found':'Firebase chưa bật đăng nhập bằng Google.','auth/network-request-failed':'Mạng đang chập chờn. Ba mẹ thử lại nhé.'}[e.code]||'Chưa đăng nhập được ('+(e.code||'lỗi lạ')+').')}}}
+  try{await cloud.login()}catch(e){console.warn(e);if(where!=='login')return;m({'auth/popup-closed-by-user':'Cửa sổ đăng nhập đã đóng. Con bấm lại khi sẵn sàng.','auth/cancelled-popup-request':'Cửa sổ đăng nhập đã đóng. Con bấm lại khi sẵn sàng.','auth/popup-blocked':'Trình duyệt chặn cửa sổ đăng nhập. Ba mẹ cho phép cửa sổ bật lên rồi bấm lại.','auth/unauthorized-domain':'Địa chỉ trang này chưa được thêm vào Authorized domains của Firebase.','auth/operation-not-allowed':'Firebase chưa bật đăng nhập bằng Google.','auth/configuration-not-found':'Firebase chưa bật đăng nhập bằng Google.','auth/network-request-failed':'Mạng đang chập chờn. Ba mẹ thử lại nhé.'}[e.code]||'Chưa đăng nhập được. Ba mẹ chụp dòng này gửi người quản trị: '+[e?.code,e?.name,String(e?.message||e)].filter(Boolean).join(' | ').slice(0,300))}}}
 const footer=()=>`<div class="sec">${store.cloud?`<p class="ov">Đang đăng nhập: <b>${esc(user?.email)}</b></p><p>Bạn khác muốn học trên máy này thì đăng xuất trước, rồi bạn ấy đăng nhập bằng tài khoản Google của mình.</p><div class="row"><button id="lo">Đăng xuất</button><span id="lm" aria-live="polite"></span></div>`:`<p>Đang chơi thử. Tiến độ chỉ nằm trên trình duyệt này.</p><div class="row"><button id="lg">Đăng nhập để lưu lâu dài</button></div>`}${RIENG}</div>`;
 function wire(){
  if($('#lg'))$('#lg').onclick=()=>{offKids?.();offD?.();kid='';loginPage()};
@@ -241,6 +242,6 @@ function mom(){
 
 /* ---------- Khởi động ---------- */
 (async()=>{
- if(typeof firebaseConfig!=='undefined'&&firebaseConfig.projectId)try{const m=await import('./cloud.js?v=3');cloud=await m.connect(firebaseConfig);cloud.onUser(u=>{const same=user?.uid===u?.uid;user=u;if(u){if(!same||!store?.cloud)use(cloud.store)}else if(store!==guest)loginPage()});return}catch(e){console.warn(e);cloud=null}
+ if(typeof firebaseConfig!=='undefined'&&firebaseConfig.projectId)try{const m=await import('./cloud.js?v=4');cloud=await m.connect(firebaseConfig);cloud.onUser(u=>{const same=user?.uid===u?.uid;user=u;if(u){if(!same||!store?.cloud)use(cloud.store)}else if(store!==guest)loginPage()});return}catch(e){console.warn(e);cloud=null}
  loginPage()})();
 }

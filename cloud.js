@@ -3,7 +3,7 @@
 const V='https://www.gstatic.com/firebasejs/13.5.1/';
 export async function connect(cfg){
  const[A,U,F]=await Promise.all([import(V+'firebase-app.js'),import(V+'firebase-auth.js'),import(V+'firebase-firestore.js')]);
- const app=A.initializeApp(cfg),auth=U.getAuth(app);auth.languageCode='vi';
+ const app=A.initializeApp(cfg),auth=U.initializeAuth(app,{persistence:[U.browserLocalPersistence,U.browserSessionPersistence,U.inMemoryPersistence],popupRedirectResolver:U.browserPopupRedirectResolver});auth.languageCode='vi';
  const db=F.initializeFirestore(app,{localCache:F.persistentLocalCache({tabManager:F.persistentMultipleTabManager()})});
  const me=()=>F.doc(db,'users',auth.currentUser.uid),dia=()=>F.collection(db,'users',auth.currentUser.uid,'diary');
  return{
