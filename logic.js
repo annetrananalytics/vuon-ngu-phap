@@ -1,10 +1,11 @@
 /* So câu trả lời và đoán loại lỗi. Không đụng tới giao diện. */
-const norm=t=>(' '+t.toLowerCase().replace(/[’‘`´]/g,"'")+' ').replace(/[.,!?;:"“”]/g,' ').replace(/\bcannot\b/g,'can not').replace(/\bcan't\b/g,'can not').replace(/n't\b/g,' not').replace(/'m\b/g,' am').replace(/'re\b/g,' are').replace(/'ve\b/g,' have').replace(/'s(?= (not )?got\b)/g,' has').replace(/'s\b/g,' is').replace(/\s+/g,' ').trim();
+const norm=t=>(' '+t.toLowerCase().replace(/[’‘`´]/g,"'")+' ').replace(/[.,!?;:"“”]/g,' ').replace(/\bcannot\b/g,'can not').replace(/\bcan't\b/g,'can not').replace(/\bwon't\b/g,'will not').replace(/n't\b/g,' not').replace(/'ll\b/g,' will').replace(/'m\b/g,' am').replace(/'re\b/g,' are').replace(/'ve\b/g,' have').replace(/'s(?= (not )?got\b)/g,' has').replace(/'s\b/g,' is').replace(/\s+/g,' ').trim();
 const BE=['am','is','are','was','were'];
 /* Bỏ đuôi -ing về các dạng gốc có thể có */
 const bases=w=>{const r=w.slice(0,-3);return[r,r+'e',r.replace(/(.)\1$/,'$1')]};
-const isIng=w=>/^[a-z]{2,}ing$/.test(w)&&!/^(thing|something|nothing|anything|everything|morning|evening|spring|king|ring|sing|bring|string|wing|swing|during|ceiling)$/.test(w);
-const right=(v,a)=>a.some(x=>norm(x)===norm(v));
+const isIng=w=>/^[a-z]{2,}ing$/.test(w)&&!/^(thing|something|nothing|anything|everything|morning|evening|spring|king|ring|sing|bring|string|wing|swing|during|ceiling|interesting|exciting|boring|wedding|building|sleeping bag)$/.test(w);
+/* 's có thể là is hoặc has, nên thử cả hai */
+const right=(v,a)=>[v,v.replace(/[’']s\b/g,' has')].some(y=>a.some(x=>norm(x)===norm(y)));
 /* Khoảng cách chữ, để biết lỗi chính tả */
 const dist=(a,b)=>{let p=[...Array(b.length+1).keys()];for(let i=1;i<=a.length;i++){const c=[i];for(let j=1;j<=b.length;j++)c[j]=Math.min(p[j]+1,c[j-1]+1,p[j-1]+(a[i-1]!==b[j-1]));p=c}return p[b.length]};
 function diagnose(v,ans){

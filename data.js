@@ -22,7 +22,7 @@ C|It ___ hot today.|is|are,am
 C|My brother and I ___ in the garden.|are|am,is
 C|These trees ___ very old.|are|is,am
 C|Mum and Dad ___ in the kitchen.|are|is,am
-O|My {pet} is hungry.|Kỳ nhông của con đang đói.
+O|My {pet} is hungry.|Bạn thú của con đang đói.
 O|The leaves are green.|Những chiếc lá màu xanh.
 O|I am not tired.|Con không mệt.
 O|Are the rabbits in the garden?|Mấy con thỏ có ở trong vườn không?
@@ -99,12 +99,12 @@ T|Viết lại với một con|These are ducks.|This is a duck.
 T|Viết lại với một bông|Those are flowers.|That is a flower.
 T|Điền một từ|Tom has a bird. ___ bird can sing.|His`},
 {id:'have',ch:1,name:'have got',f:'{s:I, You, We, They} {b:have got} · {s:He, She, It} {b:has got}',
- ex:[['{s:I} {b:have got} a {pet}.','Con có một bạn kỳ nhông.'],['{s:She} {b:has got} long hair.','Cô ấy có tóc dài.'],['{s:They} {b:haven\'t got} a dog.','Họ không có chó.']],
+ ex:[['{s:I} {b:have got} a {pet}.','Con có một bạn thú.'],['{s:She} {b:has got} long hair.','Cô ấy có tóc dài.'],['{s:They} {b:haven\'t got} a dog.','Họ không có chó.']],
  ask:['He, She, It đi với từ nào?',['has got','have got','is got']],
  rule:'He, She, It dùng has got. Còn lại dùng have got. Không có thì thêm not: haven\'t got, hasn\'t got.',h:'Chủ ngữ này đi với have hay has?',ok:'Con chọn have và has rất chuẩn!',
  w:['Tả một bạn thú: bạn ấy có những gì?','My pet has got …',2,['How many legs?','What colour eyes?','Has it got a long tail?']],use:'\\b(have|has|haven\'t|hasn\'t|\'ve|\'s) got\\b',
  say:['Have you got a pencil in your bag?','What has a cat got? (tail, ears, whiskers)'],q:`
-C|My {pet} ___ got a long tail.|has|have,is
+C|My {pet} ___ got a new friend.|has|have,is
 C|I ___ got two brothers.|have|has,am
 C|They ___ got a big garden.|have|has,are
 C|A spider ___ got eight legs.|has|have,is
@@ -159,7 +159,7 @@ T|Viết lại với two|There is a rabbit in the garden.|There are two rabbits 
 T|Đổi thành câu hỏi|There are eggs in the nest.|Are there eggs in the nest?;Are there any eggs in the nest?
 T|Viết lại với one|There are four trees here.|There is one tree here.`},
 {id:'can',ch:1,name:'can / can\'t',f:'{s:Ai} {b:can} {v:làm gì} (động từ giữ nguyên)',
- ex:[['{s:A duck} {b:can} {v:swim}.','Vịt biết bơi.'],['{s:She} {b:can} {v:climb} trees.','Cô ấy biết leo cây.'],['{s:My {pet}} {b:can\'t} {v:fly}.','Kỳ nhông của con không biết bay.']],
+ ex:[['{s:A duck} {b:can} {v:swim}.','Vịt biết bơi.'],['{s:She} {b:can} {v:climb} trees.','Cô ấy biết leo cây.'],['{s:My {pet}} {b:can\'t} {v:read}.','Bạn thú của con không biết đọc.']],
  ask:['Sau can, động từ thế nào?',['Giữ nguyên','Thêm -s','Thêm -ing']],
  rule:'Sau can và can\'t, động từ giữ nguyên, kể cả với he, she, it.',h:'Sau can, động từ có thêm gì không?',ok:'Con nhớ giữ nguyên động từ sau can!',
  w:['Bạn thú của con biết làm gì và không biết làm gì?','My pet can …',2,['What can it do?','What can\'t it do?','Can you do it too?']],use:'\\b(can|can\'t|cannot)\\b',
@@ -172,7 +172,7 @@ C|Penguins can't ___.|fly|flying,flies
 C|He can ___ very fast.|run|runs,running
 C|We ___ see the moon tonight.|can|are,is
 C|Can she ___ the piano?|play|plays,playing
-O|My {pet} can swim very well.|Kỳ nhông của con bơi rất giỏi.
+O|My duck can swim very well.|Con vịt của con bơi rất giỏi.
 O|Can your dog catch a ball?|Chó của bạn có bắt được bóng không?
 O|I can't find my shoes.|Con không tìm thấy giày.
 O|She can speak three languages.|Cô ấy nói được ba thứ tiếng.
@@ -196,7 +196,7 @@ T|Đổi thành câu phủ định|I can drive a car.|I can't drive a car.`},
  say:['What does Dad do every day?','What do you do before school?'],q:`
 C|My mother ___ breakfast every day.|makes|make,is make
 C|I ___ to school by bike.|go|goes,am go
-C|The {pet} ___ insects.|eats|eat,is eat
+C|The gecko ___ insects.|eats|eat,is eat
 C|They ___ football on Sundays.|play|plays,are play
 C|He doesn't ___ milk.|drink|drinks,drinking
 C|She ___ her teeth twice a day.|brushes|brushs,brush
@@ -254,20 +254,22 @@ T|Hỏi bằng Where|The cat sleeps on the sofa.|Where does the cat sleep?`},
  rule:'"Đang" cần đủ hai mảnh: am, is, are đứng trước, và -ing dính sau động từ. Thiếu một mảnh, cây không nở hoa.',h:'"Đang" cần hai mảnh. Con đếm xem có đủ be và -ing chưa?',ok:'Con nhớ đủ cả hai mảnh: be và -ing!',
  w:['Nhìn quanh nhà: mọi người và con vật đang làm gì ngay lúc này?','My mother is …',3,['Who is with you?','What are they doing?','What are you doing?']],use:'\\b(am|is|are|\'m|\'s|\'re) (not )?\\w+ing\\b',
  say:['What is Dad doing now?','What are you doing? What am I doing?'],q:`
-C|Look! The {pet} is ___.|swimming|swim,swims
+C|Look! The swan is ___.|swimming|swim,swims
 C|I ___ doing my homework now.|am|is,are
 C|They ___ planting a tree.|are|is,am
 C|She is ___ breakfast now.|preparing|prepare,prepares
 C|Listen! The birds ___.|are singing|singing,are sing
 C|What ___ you doing?|are|do,is
 C|He isn't ___. He's reading.|sleeping|sleep,sleeps
-L|sleep|sleep|The {pet} is sleeping.;It is sleeping.
-L|swim|swim|The {pet} is swimming.;It is swimming.
-L|jump|jump|The {pet} is jumping.;It is jumping.
-L|read|read a book|The {pet} is reading a book.;It is reading a book.;The {pet} is reading.;It is reading.
-L|eat|eat a pomegranate|The {pet} is eating a pomegranate.;It is eating a pomegranate.;The {pet} is eating.;It is eating.
-L|dance|dance|The {pet} is dancing.;It is dancing.
-L|run|run|The {pet} is running.;It is running.
+L|swan:sleep|sleep|The swan is sleeping.;It is sleeping.
+L|duck:swim|swim|The duck is swimming.;It is swimming.
+L|frog:jump|jump|The frog is jumping.;It is jumping.
+L|turtle:read|read a book|The turtle is reading a book.;It is reading a book.;The turtle is reading.;It is reading.
+L|hen:eat|eat|The hen is eating.;It is eating.
+L|butterfly:fly|fly|The butterfly is flying.;It is flying.
+L|gecko:dance|dance|The gecko is dancing.;It is dancing.
+L|iguana:run|run|The iguana is running.;It is running.
+L|bird:sing|sing|The bird is singing.;It is singing.
 O|My mother is hanging the laundry.|Mẹ con đang phơi đồ.
 O|I am playing football with my brother.|Con đang đá bóng với em.
 O|Is it raining outside?|Ngoài trời đang mưa phải không?
@@ -281,7 +283,7 @@ T|Đổi thành câu hỏi|He is getting up.|Is he getting up?
 T|Đổi thành câu phủ định|She is sleeping.|She is not sleeping.
 T|Viết câu "đang làm"|My sister / draw / a flower|My sister is drawing a flower.
 T|Viết câu "đang làm"|We / feed / the ducks|We are feeding the ducks.`},
-{id:'was',ch:2,name:'"Đã làm" khác "lúc đó đang làm"',mine:1,f:'đã làm: {s:She} {v:wash}{i:ed} · {s:She} {v:got up} &nbsp; | &nbsp; lúc đó đang làm: {s:She} {b:was} {v:wash}{i:ing}',
+{id:'was',ch:2,name:'"Đã làm" khác "lúc đó đang làm"',f:'đã làm: {s:She} {v:wash}{i:ed} · {s:She} {v:got up} &nbsp; | &nbsp; lúc đó đang làm: {s:She} {b:was} {v:wash}{i:ing}',
  ex:[['{s:She} {v:prepar}{i:ed} breakfast.','Mẹ đã chuẩn bị bữa sáng. (xong rồi)'],['{s:She} {b:was} {v:prepar}{i:ing} breakfast at six.','Lúc sáu giờ mẹ đang chuẩn bị bữa sáng.'],['{s:She} {v:got up} early.','Mẹ đã dậy sớm. (get đổi thành got)']],
  ask:['Khi nào mới dùng was trước động từ?',['Khi động từ có đuôi -ing','Khi muốn nói "đã"','Với mọi động từ']],
  rule:'was không có nghĩa là "đã". Muốn nói "đã" thì đổi chính động từ: washed, got up, hung. Chỉ dùng was khi lúc đó đang làm, và động từ phải có -ing.',h:'was không phải là "đã". Con muốn nói đã xong, hay lúc đó đang làm?',ok:'Con phân biệt được "đã" và "lúc đó đang" rồi!',
@@ -353,7 +355,7 @@ T|Đổi sang every day|They are running now.|They run every day.`},
 C|I like ___ trees.|planting|am planting,planted
 C|She ___ reading.|likes|is like,like
 C|They love ___ with their dog.|playing|plays,are playing
-C|My {pet} ___ swimming.|likes|is like,like
+C|My {pet} ___ playing.|likes|is like,like
 C|Do you like ___?|drawing|draws,are drawing
 C|He ___ cooking. (không thích)|doesn't like|isn't like,not likes
 C|We ___ watching birds.|enjoy|are enjoy,enjoys
@@ -384,4 +386,4 @@ spell:['Sai chính tả đuôi -ing','Con xem lại chính tả: có gấp đôi
 s:['Quên hoặc thừa -s','Con xem lại đuôi -s của động từ.','She like → She likes'],
 other:['Lỗi khác','','']};
 const MOM=['Ba mẹ nói "The cat sleeping." rồi chờ con bắt lỗi. Con đúng thì ba mẹ nói lại câu đúng.','Lúc ăn cơm, ba mẹ hỏi "What are you eating?" và để con hỏi lại ba mẹ.','Ba mẹ nhờ con dạy lại: "Khi nào thì động từ phải có -ing vậy con?"','Trước giờ ngủ, ba mẹ hỏi "What did you do today?" Con trả lời hai câu có động từ ở dạng "đã".','Ba mẹ nói "She was get up." và hỏi con: was có phải là "đã" không?','Ba mẹ và con cùng tưới cây. Con tả việc đang làm bằng tiếng Anh.','Con làm thầy giáo: nói một câu sai để ba mẹ sửa.','Ba mẹ chỉ vào một người trong nhà, con nói người đó đang làm gì.','Ba mẹ đọc một bài trong nhật ký, khen đúng một điều cụ thể và chọn một lỗi để sửa.','Hai anh em đố nhau: một bạn diễn tả hành động, bạn kia nói câu "You are …ing".'];
-if(typeof module!=='undefined')module.exports={TOPICS,ERR,MOM};
+
