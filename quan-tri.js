@@ -3,7 +3,7 @@
 (()=>{
 const $=s=>document.querySelector(s),m=$('#m'),V='https://www.gstatic.com/firebasejs/13.5.1/';
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';'),num=x=>Number.isFinite(+x)?+x:0,arr=x=>Array.isArray(x)?x:[],obj=x=>x&&typeof x==='object'&&!Array.isArray(x)?x:{};
-const CH=['','Chặng 1: Nền Starters','Chặng 2: be + V-ing','Chặng 3: Movers','Chặng 4: Flyers','Chặng 5: Luyện đề'],T=id=>TOPICS.find(t=>t.id===id);
+const CH=['','Chặng 1: Ai, be và hiện tại đơn','Chặng 2: Đang làm và đã làm','Chặng 3: Movers','Chặng 4: Flyers','Chặng 5: Luyện đề'],T=id=>TOPICS.find(t=>t.id===id);
 const key=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'),back=n=>{const d=new Date();d.setHours(12,0,0,0);d.setDate(d.getDate()-n);return d};
 const vn=t=>new Date(t).toLocaleString('vi-VN',{day:'numeric',month:'numeric',year:'numeric',hour:'2-digit',minute:'2-digit'});
 const ago=t=>{if(!t)return'Chưa học';const a=new Date(t),n=Math.round((back(0)-new Date(a.getFullYear(),a.getMonth(),a.getDate(),12))/864e5);return n<=0?'Hôm nay':n===1?'Hôm qua':n+' ngày trước'};

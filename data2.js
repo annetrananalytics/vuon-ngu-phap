@@ -1,9 +1,9 @@
 /* CHẶNG 3 (Movers) và CHẶNG 4 (Flyers). Cách ghi giống data.js */
 TOPICS.push(
-{id:'ped',ch:3,name:'Đã xảy ra: was, were và -ed',f:'{s:I, He, She, It} {b:was} · {s:You, We, They} {b:were} · {s:We} {v:plant}{i:ed} a tree',
+{id:'ped',ch:2,name:'Quá khứ đơn: was, were và -ed',f:'{s:I, He, She, It} {b:was} · {s:You, We, They} {b:were} · {s:We} {v:plant}{i:ed} a tree',
  ex:[['{s:The seed} {b:was} tiny.','Hạt giống lúc đó bé xíu.'],['{s:The leaves} {b:were} wet.','Những chiếc lá lúc đó ướt.'],['{s:We} {v:plant}{i:ed} it last week.','Tuần trước mình đã trồng nó.']],
  ask:['Câu nào nói về một việc làm đã xong?',['We planted it last week.','The seed was tiny.','The leaves were wet.']],
- rule:'Tả người, vật lúc trước thì dùng was, were. Kể việc đã làm thì động từ thêm -ed, không có was đứng trước.',h:'Câu này tả người, vật hay kể một việc đã làm?',ok:'Con chọn đúng was, were và đuôi -ed!',
+ rule:'Tả người, vật lúc trước thì dùng was, were. Kể việc đã làm thì động từ thêm -ed, giống nhau cho mọi ngôi, không có was đứng trước.',h:'Câu này tả người, vật hay kể một việc đã làm?',ok:'Con chọn đúng was, were và đuôi -ed!',
  w:['Kể về cuối tuần trước ở công viên.','Last weekend we …',3,['Who was with you?','What was the weather like?','What did you play?']],use:'\\b(was|were|\\w+ed)\\b',
  say:['Where were you yesterday afternoon?','Was it hot or cold this morning?'],q:`
 C|Yesterday it ___ very hot.|was|were,is
@@ -30,7 +30,7 @@ T|Viết dạng quá khứ|stop → …|stopped
 T|Đổi sang yesterday|I am tired today.|I was tired yesterday.
 T|Đổi sang yesterday|They walk to school every day.|They walked to school yesterday.
 T|Viết câu "đã làm"|We / visit / our grandparents / last Sunday|We visited our grandparents last Sunday.`},
-{id:'pirr',ch:3,name:'Quá khứ bất quy tắc',f:'go → {v:went} · eat → {v:ate} · see → {v:saw} · take → {v:took} · fly → {v:flew}',
+{id:'pirr',ch:2,name:'Quá khứ đơn: động từ bất quy tắc',f:'go → {v:went} · eat → {v:ate} · see → {v:saw} · take → {v:took} · fly → {v:flew}',
  ex:[['{s:We} {v:went} to the park.','Mình đã đi công viên. (go)'],['{s:The hen} {v:ate} all the rice.','Con gà mái đã ăn hết gạo. (eat)'],['{s:I} {v:saw} a swan on the pond.','Con đã thấy một con thiên nga trên ao. (see)']],
  ask:['Các động từ này có thêm -ed không?',['Không, chúng đổi hẳn chữ','Có, luôn thêm -ed','Chỉ thêm với he, she']],
  rule:'Một số động từ đổi hẳn chữ ở quá khứ. Con học theo cặp: go, went; eat, ate; see, saw. Không viết goed hay eated.',h:'Động từ này thuộc nhóm đổi hẳn chữ. Dạng quá khứ của nó là gì?',ok:'Con nhớ đúng dạng quá khứ đặc biệt!',
@@ -60,7 +60,7 @@ T|Viết dạng quá khứ|make → …|made
 T|Viết dạng quá khứ|fall → …|fell
 T|Đổi sang yesterday|I ride my bike every day.|I rode my bike yesterday.
 T|Đổi sang yesterday|She gets up early every day.|She got up early yesterday.`},
-{id:'pdid',ch:3,name:'Hỏi và phủ định với did',f:'{b:Did} {s:you} {v:see} it? · {s:I} {b:didn\'t} {v:see} it.',
+{id:'pdid',ch:2,name:'Quá khứ đơn: hỏi, phủ định với did',f:'{b:Did} {s:you} {v:see} it? · {s:I} {b:didn\'t} {v:see} it.',
  ex:[['{b:Did} {s:the cat} {v:sleep}?','Con mèo có ngủ không?'],['{s:It} {b:didn\'t} {v:sleep}.','Nó đã không ngủ.'],['Where {b:did} {s:you} {v:go}?','Bạn đã đi đâu?']],
  ask:['Có did rồi, động từ thế nào?',['Trở về nguyên mẫu','Vẫn ở dạng quá khứ','Thêm -ing']],
  rule:'Did đã mang nghĩa quá khứ, nên động từ phía sau trở về nguyên mẫu: Did you go, không phải Did you went.',h:'Đã có did rồi thì động từ có cần ở dạng quá khứ nữa không?',ok:'Con nhớ trả động từ về nguyên mẫu sau did!',
@@ -241,7 +241,7 @@ T|Nối bằng when|I was five. I learned to swim.|I learned to swim when I was 
 T|Điền một từ|A farmer is someone ___ grows food.|who;that
 T|Điền một từ|A library is a place ___ you can read books.|where`},
 
-{id:'pcont',ch:4,name:'Lúc đó đang làm thì chuyện khác xảy ra',f:'{s:I} {b:was} {v:sleep}{i:ing} {b:when} {s:the dog} {v:bark}{i:ed}',
+{id:'pcont',ch:4,name:'Đang làm thì chuyện khác xen ngang',f:'{s:I} {b:was} {v:sleep}{i:ing} {b:when} {s:the dog} {v:bark}{i:ed}',
  ex:[['{s:I} {b:was} {v:sleep}{i:ing} when the dog {v:bark}{i:ed}.','Con đang ngủ thì con chó sủa.'],['While {s:we} {b:were} {v:walk}{i:ing}, it {v:start}{i:ed} to rain.','Trong lúc mình đang đi bộ thì trời bắt đầu mưa.'],['{s:They} {b:weren\'t} {v:play}{i:ing}. {s:They} {b:were} {v:read}{i:ing}.','Các bạn không chơi. Các bạn đang đọc sách.']],
  ask:['Việc nào kéo dài, dùng was, were + V-ing?',['Việc đang diễn ra lúc đó','Việc xảy ra bất chợt','Cả hai việc']],
  rule:'Việc đang kéo dài thì was, were + V-ing. Việc xen ngang thì quá khứ đơn. while thường đi với việc kéo dài.',h:'Việc nào đang kéo dài, việc nào xen ngang?',ok:'Con phân biệt được việc kéo dài và việc xen ngang!',
@@ -271,7 +271,7 @@ T|Đổi thành câu hỏi|They were playing chess.|Were they playing chess?
 T|Đổi thành câu phủ định|He was listening.|He wasn't listening.
 T|Viết câu "lúc đó đang làm"|We / plant / flowers / at nine|We were planting flowers at nine.
 T|Viết câu "lúc đó đang làm"|I / not / sleep / at ten|I wasn't sleeping at ten.`},
-{id:'perf',ch:4,name:'have / has + quá khứ phân từ',f:'{s:I} {b:have} {b:never} {v:seen} an owl · {s:She} {b:has} {b:just} {v:finished}',
+{id:'perf',ch:4,name:'Hiện tại hoàn thành: have, has + V3',f:'{s:I} {b:have} {b:never} {v:seen} an owl · {s:She} {b:has} {b:just} {v:finished}',
  ex:[['{b:Have} {s:you} ever {v:seen} an owl?','Con đã bao giờ thấy cú mèo chưa?'],['{s:She} {b:has} already {v:eaten} lunch.','Bạn ấy đã ăn trưa rồi.'],['{s:We} {b:haven\'t} {v:finished} yet.','Mình chưa làm xong.']],
  ask:['Câu nào hỏi về trải nghiệm từ trước tới giờ?',['Have you ever seen an owl?','She has already eaten lunch.','We haven\'t finished yet.']],
  rule:'have, has + động từ dạng thứ ba: seen, eaten, been, done. ever để hỏi, never là chưa bao giờ, just là vừa mới, already là đã rồi, yet là chưa.',h:'Sau have, has phải là dạng thứ ba của động từ, ví dụ see, saw, seen.',ok:'Con nhớ đúng have, has và dạng thứ ba!',
@@ -301,7 +301,7 @@ T|Viết dạng thứ ba|go, went, …|gone
 T|Đổi thành câu hỏi|You have seen a swan.|Have you seen a swan?
 T|Đổi thành câu phủ định, dùng yet|I have finished.|I haven't finished yet.
 T|Viết câu với just|She / just / buy / a book|She has just bought a book.`},
-{id:'fut',ch:4,name:'be going to và will',f:'dự định: {s:I} {b:am going to} {v:plant} a tree · hứa, đoán: {s:I} {b:will} {v:help} you',
+{id:'fut',ch:4,name:'Tương lai: be going to và will',f:'dự định: {s:I} {b:am going to} {v:plant} a tree · hứa, đoán: {s:I} {b:will} {v:help} you',
  ex:[['{s:I} {b:am going to} {v:plant} a mango tree.','Con định trồng một cây xoài.'],['Look at the clouds! {s:It} {b:is going to} {v:rain}.','Nhìn mây kìa! Trời sắp mưa.'],['Don\'t worry. {s:I} {b:will} {v:help} you.','Đừng lo. Con sẽ giúp.']],
  ask:['Kế hoạch đã nghĩ từ trước thì dùng gì?',['be going to','will','be + V-ing hôm qua']],
  rule:'be going to cho dự định và việc sắp xảy ra thấy rõ. will cho lời hứa, quyết định ngay lúc nói, và dự đoán. Sau cả hai là động từ nguyên mẫu.',h:'Trước going to có am, is, are chưa? Động từ phía sau có nguyên mẫu không?',ok:'Con nói về tương lai rất rõ!',

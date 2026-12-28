@@ -8,10 +8,10 @@
    {pet} sẽ được thay bằng con vật bé chọn.
    Tô màu: {s:chủ ngữ} {b:be, trợ động từ} {v:động từ} {i:đuôi} */
 const TOPICS=[
-{id:'be',ch:1,name:'am / is / are',f:'{s:I} {b:am} · {s:He, She, It} {b:is} · {s:You, We, They} {b:are}',
+{id:'be',ch:1,name:'be ở hiện tại: am, is, are',f:'{s:I} {b:am} · {s:He, She, It} {b:is} · {s:You, We, They} {b:are}',
  ex:[['{s:I} {b:am} happy.','Con vui.'],['{s:My cat} {b:is} small.','Con mèo của con nhỏ.'],['{s:The birds} {b:are} noisy.','Những con chim ồn ào.']],
  ask:['Vì sao câu cuối dùng are?',['Vì có nhiều con chim','Vì chim ồn ào','Vì chim biết bay']],
- rule:'Một người hay một vật thì dùng is. Nhiều thì dùng are. I luôn đi với am.',h:'Con xem lại chủ ngữ: một hay nhiều?',ok:'Con chọn đúng am, is, are theo chủ ngữ rồi!',
+ rule:'Con đổi chủ ngữ về bảy từ trước. I đi với am. He, She, It (một) đi với is. You, We, They đi với are.',h:'Chủ ngữ này đổi thành từ nào: he, she, it, we hay they?',ok:'Con chọn đúng am, is, are theo chủ ngữ rồi!',
  w:['Tả con vật con thích nhất.','My favourite animal is …',2,['What animal is it?','What colour is it?','Is it big or small?']],use:'\\b(am|is|are|\'s|\'m|\'re)\\b',
  say:['What is your favourite animal? Is it big or small?','Are you hungry now?'],q:`
 C|My {pet} ___ very cute.|is|are,am
@@ -38,7 +38,7 @@ T|Đổi thành câu phủ định|The frogs are big.|The frogs are not big.;The
 T|Đổi thành câu hỏi|They are at school.|Are they at school?
 T|Đổi thành câu phủ định|I am sad.|I am not sad.
 T|Viết lại, thay The bird bằng The birds|The bird is small.|The birds are small.`},
-{id:'plural',ch:1,name:'Một và nhiều',f:'one cat → two {v:cat}{i:s} · one box → two {v:box}{i:es} · one leaf → two {v:lea}{i:ves}',
+{id:'plural',ch:1,name:'Danh từ: một và nhiều',f:'one cat → two {v:cat}{i:s} · one box → two {v:box}{i:es} · one leaf → two {v:lea}{i:ves}',
  ex:[['one tree, two {v:tree}{i:s}','một cây, hai cây'],['one leaf, many {v:lea}{i:ves}','một chiếc lá, nhiều chiếc lá'],['one mouse, three {v:mice}','một con chuột, ba con chuột']],
  ask:['Từ nào đổi hẳn chữ, không chỉ thêm -s?',['mouse thành mice','tree thành trees','cat thành cats']],
  rule:'Đa số chỉ thêm -s. Từ tận cùng s, x, ch, sh thêm -es. Vài từ đặc biệt đổi hẳn: mice, feet, teeth, children.',h:'Từ này chỉ thêm -s, thêm -es hay đổi hẳn chữ?',ok:'Con nhớ đúng dạng số nhiều rồi!',
@@ -68,37 +68,37 @@ T|Viết từ số nhiều|one woman, two …|women
 T|Viết từ số nhiều|one puppy, six …|puppies
 T|Viết từ số nhiều|one tooth, many …|teeth
 T|Viết từ số nhiều|one mouse, three …|mice`},
-{id:'this',ch:1,name:'this, those và my, his, her',f:'gần: {b:this} (một), {b:these} (nhiều) · xa: {b:that} (một), {b:those} (nhiều)',
+{id:'this',ch:1,name:'this, that, these, those',f:'gần: {b:this} (một), {b:these} (nhiều) · xa: {b:that} (một), {b:those} (nhiều)',
  ex:[['{b:This} is my plant.','Đây là cây của con. (một, ở gần)'],['{b:These} are my seeds.','Đây là những hạt giống của con. (nhiều, ở gần)'],['{b:Those} are her dogs.','Kia là mấy con chó của cô ấy. (nhiều, ở xa)']],
  ask:['Khi nào dùng those?',['Nhiều vật, ở xa','Một vật, ở gần','Một vật, ở xa']],
- rule:'Gần thì this, these. Xa thì that, those. Của anh ấy là his, của cô ấy là her.',h:'Con xem: gần hay xa, một hay nhiều, của ai?',ok:'Con phân biệt gần xa, một nhiều rất rõ!',
+ rule:'Gần thì this (một), these (nhiều). Xa thì that (một), those (nhiều). Danh từ và be cũng phải cùng một hay cùng nhiều.',h:'Con xem: gần hay xa? một hay nhiều?',ok:'Con phân biệt gần xa, một nhiều rất rõ!',
  w:['Giới thiệu đồ vật và con vật trong nhà mình.','This is my …',2,['What is this?','Whose is it?','What are those?']],use:'\\b(this|that|these|those)\\b',
  say:['(Chỉ vào đồ vật ở gần) What are these?','(Chỉ ra xa) What is that?'],q:`
 C|___ is my cat. (một, ở gần)|This|These,Those
 C|___ are my seeds. (nhiều, ở gần)|These|This,That
 C|___ birds are flying. (nhiều, ở xa)|Those|That,This
 C|Look at ___ tree over there! (một, ở xa)|that|those,these
-C|Nam has a dog. ___ dog is brown.|His|Her,Their
-C|Lan has a rabbit. ___ rabbit is white.|Her|His,Its
-C|We love ___ garden.|our|us,we
-C|The cat is washing ___ tail.|its|it's,it
+C|Is ___ your bike over there? (một, ở xa)|that|those,these
+C|What are ___? They are seeds. (nhiều, ở gần)|these|this,that
+C|These ___ my new shoes.|are|is,am
+C|That ___ a tall tree.|is|are,am
 O|These are my plants.|Đây là những cái cây của con.
 O|That is her umbrella.|Kia là cái dù của cô ấy.
 O|Those are our bikes.|Kia là mấy chiếc xe đạp của tụi con.
 O|Is this your hat?|Đây có phải nón của bạn không?
-O|His dog is very friendly.|Con chó của anh ấy rất thân thiện.
+O|Those trees are very old.|Những cái cây kia rất già.
 F|This are my shoes.|These are my shoes.
 F|These is my book.|This is my book.
 F|Those flower are red.|Those flowers are red.
-F|My sister loves his cat. (con mèo của chị ấy)|My sister loves her cat.
+F|That birds are white.|Those birds are white.
 F|That are our bikes.|Those are our bikes.
-F|They love they garden.|They love their garden.
+F|This pencils are new.|These pencils are new.
 T|Viết lại với nhiều con|This is a frog.|These are frogs.
 T|Viết lại với nhiều cây|That is a tree.|Those are trees.
 T|Viết lại với một con|These are ducks.|This is a duck.
 T|Viết lại với một bông|Those are flowers.|That is a flower.
-T|Điền một từ|Tom has a bird. ___ bird can sing.|His`},
-{id:'have',ch:1,name:'have got',f:'{s:I, You, We, They} {b:have got} · {s:He, She, It} {b:has got}',
+T|Viết lại với nhiều cuốn sách|This is my book.|These are my books.`},
+{id:'have',ch:1,name:'have got: có cái gì',f:'{s:I, You, We, They} {b:have got} · {s:He, She, It} {b:has got}',
  ex:[['{s:I} {b:have got} a {pet}.','Con có một bạn thú.'],['{s:She} {b:has got} long hair.','Cô ấy có tóc dài.'],['{s:They} {b:haven\'t got} a dog.','Họ không có chó.']],
  ask:['He, She, It đi với từ nào?',['has got','have got','is got']],
  rule:'He, She, It dùng has got. Còn lại dùng have got. Không có thì thêm not: haven\'t got, hasn\'t got.',h:'Chủ ngữ này đi với have hay has?',ok:'Con chọn have và has rất chuẩn!',
@@ -128,7 +128,7 @@ T|Đổi thành câu phủ định|I have got a horse.|I haven't got a horse.
 T|Đổi thành câu phủ định|He has got a sister.|He hasn't got a sister.
 T|Đổi thành câu hỏi|They have got a garden.|Have they got a garden?
 T|Viết lại, thay I bằng He|I have got a big fish.|He has got a big fish.`},
-{id:'there',ch:1,name:'There is / There are',f:'{b:There is} + một · {b:There are} + nhiều',
+{id:'there',ch:1,name:'There is, There are',f:'{b:There is} + một · {b:There are} + nhiều',
  ex:[['{b:There is} a bird in the tree.','Có một con chim trên cây.'],['{b:There are} two frogs under the leaf.','Có hai con ếch dưới chiếc lá.'],['{b:Is there} a pond behind the house?','Sau nhà có cái ao nào không?']],
  ask:['Khi nào dùng There are?',['Khi có từ hai trở lên','Khi có một','Khi hỏi ở đâu']],
  rule:'Có một thì There is. Có nhiều thì There are. Câu hỏi thì đưa is, are lên trước there.',h:'Con đếm xem: một hay nhiều?',ok:'Con nhìn đúng vật đứng sau there rồi!',
@@ -158,7 +158,7 @@ T|Đổi thành câu phủ định|There are sharks in the pond.|There aren't sh
 T|Viết lại với two|There is a rabbit in the garden.|There are two rabbits in the garden.
 T|Đổi thành câu hỏi|There are eggs in the nest.|Are there eggs in the nest?;Are there any eggs in the nest?
 T|Viết lại với one|There are four trees here.|There is one tree here.`},
-{id:'can',ch:1,name:'can / can\'t',f:'{s:Ai} {b:can} {v:làm gì} (động từ giữ nguyên)',
+{id:'can',ch:1,name:'can, can\'t',f:'{s:Ai} {b:can} {v:làm gì} (động từ giữ nguyên)',
  ex:[['{s:A duck} {b:can} {v:swim}.','Vịt biết bơi.'],['{s:She} {b:can} {v:climb} trees.','Cô ấy biết leo cây.'],['{s:My {pet}} {b:can\'t} {v:read}.','Bạn thú của con không biết đọc.']],
  ask:['Sau can, động từ thế nào?',['Giữ nguyên','Thêm -s','Thêm -ing']],
  rule:'Sau can và can\'t, động từ giữ nguyên, kể cả với he, she, it.',h:'Sau can, động từ có thêm gì không?',ok:'Con nhớ giữ nguyên động từ sau can!',
@@ -188,10 +188,10 @@ T|Đổi thành câu phủ định|A cow can fly.|A cow can't fly.
 T|Đổi thành câu hỏi|They can sing.|Can they sing?
 T|Viết lại, thêm can|She rides a horse.|She can ride a horse.
 T|Đổi thành câu phủ định|I can drive a car.|I can't drive a car.`},
-{id:'simple',ch:1,name:'Việc làm mỗi ngày',f:'{s:I, You, We, They} {v:water} · {s:He, She, It} {v:water}{i:s}',
+{id:'simple',ch:1,name:'Hiện tại đơn: việc mỗi ngày',f:'{s:I, You, We, They} {v:water} · {s:He, She, It} {v:water}{i:s}',
  ex:[['{s:I} {v:water} the plants every day.','Con tưới cây mỗi ngày.'],['{s:She} {v:water}{i:s} the plants every day.','Cô ấy tưới cây mỗi ngày.'],['{s:He} {b:doesn\'t} {v:like} onions.','Anh ấy không thích hành.']],
  ask:['Khi nào động từ thêm -s?',['Khi chủ ngữ là he, she, it','Khi chủ ngữ là I','Khi có nhiều người']],
- rule:'Thói quen thì dùng động từ thường, không có be. He, She, It thì thêm -s. Đã có doesn\'t thì động từ trở lại nguyên mẫu.',h:'Đây là thói quen, nên không cần be. Chủ ngữ có phải he, she, it không?',ok:'Con nhớ thêm -s cho he, she, it rồi!',
+ rule:'Thói quen là câu làm: dùng động từ, không có be. I, You, We, They giữ nguyên động từ. He, She, It (ngôi thứ ba số ít) thêm -s. Đã có don\'t, doesn\'t thì động từ trở về nguyên mẫu.',h:'Đây là thói quen, nên không cần be. Chủ ngữ có phải he, she, it không?',ok:'Con nhớ thêm -s cho he, she, it rồi!',
  w:['Mỗi ngày mẹ con làm gì?','Every day my mother …',2,['What does she do in the morning?','What does she do in the evening?','What do you do with her?']],use:'\\b(he|she|it|mother|mum|father|dad|brother|sister)( always| often| usually| never| sometimes)? \\w+s\\b',
  say:['What does Dad do every day?','What do you do before school?'],q:`
 C|My mother ___ breakfast every day.|makes|make,is make
@@ -218,10 +218,10 @@ T|Viết lại, thay They bằng He|They get up early.|He gets up early.
 T|Đổi thành câu phủ định|I drink coffee.|I don't drink coffee.
 T|Viết lại, thay I bằng My brother|I watch cartoons after dinner.|My brother watches cartoons after dinner.
 T|Viết lại, thay We bằng She|We hang the laundry in the morning.|She hangs the laundry in the morning.`},
-{id:'ask',ch:1,name:'Đặt câu hỏi với do, does',f:'(Where) {b:do} {s:you} {v:live}? · (Where) {b:does} {s:she} {v:live}?',
+{id:'ask',ch:1,name:'Hiện tại đơn: hỏi với do, does',f:'(Where) {b:do} {s:you} {v:live}? · (Where) {b:does} {s:she} {v:live}?',
  ex:[['{b:Do} {s:you} {v:like} pomegranates?','Bạn có thích lựu không?'],['{b:Does} {s:she} {v:like} pomegranates?','Cô ấy có thích lựu không?'],['Where {b:does} {s:the turtle} {v:sleep}?','Con rùa ngủ ở đâu?']],
- ask:['Có does rồi, động từ thế nào?',['Giữ nguyên, không -s','Vẫn thêm -s','Thêm -ing']],
- rule:'Does đã mang chữ s rồi, nên động từ phía sau giữ nguyên: Does she like, không phải Does she likes.',h:'Con xem lại: do hay does, và động từ có còn -s không?',ok:'Con đặt câu hỏi đúng thứ tự rồi!',
+ ask:['Có do hoặc does rồi, động từ phía sau thế nào?',['Giữ nguyên, không -s','Vẫn thêm -s','Thêm -ing']],
+ rule:'Có do hoặc does thì động từ phía sau luôn giữ nguyên. I, you, we, they dùng do: Do they live here? He, she, it dùng does, chữ s đã chuyển sang does: She lives → Does she live?',h:'Con xem lại: do hay does, và động từ có còn -s không?',ok:'Con đặt câu hỏi đúng thứ tự rồi!',
  w:['Con muốn hỏi một nhà chăm sóc thú điều gì? Viết hai câu hỏi.','What does … ?',2,['What … eat?','Where … sleep?','When … ?']],use:'\\b(do|does) (you|he|she|it|they|the|your|a|we|animals|birds)\\b.*\\?',
  say:['Con hỏi mẹ một câu bắt đầu bằng What do you …','Con hỏi về ba: What does Dad …'],q:`
 C|___ you like insects?|Do|Does,Are
@@ -248,7 +248,7 @@ T|Đổi thành câu hỏi|They live in the forest.|Do they live in the forest?
 T|Đổi thành câu hỏi|He gets up early.|Does he get up early?
 T|Đổi thành câu hỏi|You play the guitar.|Do you play the guitar?
 T|Hỏi bằng Where|The cat sleeps on the sofa.|Where does the cat sleep?`},
-{id:'now',ch:2,name:'Đang làm: be + V-ing',f:'{s:Ai} {b:am / is / are} {v:làm gì}{i:ing}',
+{id:'now',ch:2,name:'Hiện tại tiếp diễn: đang làm',f:'{s:Ai} {b:am / is / are} {v:làm gì}{i:ing}',
  ex:[['{s:The dog} {b:is} {v:runn}{i:ing}.','Con chó đang chạy.'],['{s:I} {b:am} {v:water}{i:ing} the tree.','Con đang tưới cây.'],['{s:They} {b:are} {v:play}{i:ing} football.','Các bạn đang đá bóng.']],
  ask:['Chữ "đang" trong tiếng Anh cần mấy mảnh?',['Hai mảnh: be và -ing','Chỉ cần -ing','Chỉ cần be']],
  rule:'"Đang" cần đủ hai mảnh: am, is, are đứng trước, và -ing dính sau động từ. Thiếu một mảnh, cây không nở hoa.',h:'"Đang" cần hai mảnh. Con đếm xem có đủ be và -ing chưa?',ok:'Con nhớ đủ cả hai mảnh: be và -ing!',
@@ -283,7 +283,7 @@ T|Đổi thành câu hỏi|He is getting up.|Is he getting up?
 T|Đổi thành câu phủ định|She is sleeping.|She is not sleeping.
 T|Viết câu "đang làm"|My sister / draw / a flower|My sister is drawing a flower.
 T|Viết câu "đang làm"|We / feed / the ducks|We are feeding the ducks.`},
-{id:'was',ch:2,name:'"Đã làm" khác "lúc đó đang làm"',f:'đã làm: {s:She} {v:wash}{i:ed} · {s:She} {v:got up} &nbsp; | &nbsp; lúc đó đang làm: {s:She} {b:was} {v:wash}{i:ing}',
+{id:'was',ch:2,name:'Quá khứ tiếp diễn: lúc đó đang làm',f:'đã làm: {s:She} {v:wash}{i:ed} · {s:She} {v:got up} &nbsp; | &nbsp; lúc đó đang làm: {s:She} {b:was} {v:wash}{i:ing}',
  ex:[['{s:She} {v:prepar}{i:ed} breakfast.','Mẹ đã chuẩn bị bữa sáng. (xong rồi)'],['{s:She} {b:was} {v:prepar}{i:ing} breakfast at six.','Lúc sáu giờ mẹ đang chuẩn bị bữa sáng.'],['{s:She} {v:got up} early.','Mẹ đã dậy sớm. (get đổi thành got)']],
  ask:['Khi nào mới dùng was trước động từ?',['Khi động từ có đuôi -ing','Khi muốn nói "đã"','Với mọi động từ']],
  rule:'was không có nghĩa là "đã". Muốn nói "đã" thì đổi chính động từ: washed, got up, hung. Chỉ dùng was khi lúc đó đang làm, và động từ phải có -ing.',h:'was không phải là "đã". Con muốn nói đã xong, hay lúc đó đang làm?',ok:'Con phân biệt được "đã" và "lúc đó đang" rồi!',
@@ -380,10 +380,10 @@ T|Viết câu sở thích|We / enjoy / swim|We enjoy swimming.`}
 const ERR={noBe:['Thiếu am, is, are, was','Mảnh be đi đâu rồi con? "Đang" cần cả be và -ing.','The dog running → The dog is running'],
 noIng:['Có be nhưng thiếu -ing','Có be rồi mà động từ chưa có đuôi -ing.','She is wash → She is washing'],
 wasBase:['Dùng was như chữ "đã"','was không phải là "đã". Đã xong thì đổi động từ. Lúc đó đang làm thì was + V-ing.','She was get up → She got up'],
-wrongBe:['Sai am, is, are','Con xem chủ ngữ đi với be nào.','They is → They are'],
+wrongBe:['Sai am, is, are','Con đổi chủ ngữ về bảy từ I, you, he, she, it, we, they, rồi xem từ đó đi với be nào.','They is → They are'],
 extraBe:['Thừa be','Câu này không cần am, is, are đâu con.','I am like → I like'],
 spell:['Sai chính tả đuôi -ing','Con xem lại chính tả: có gấp đôi chữ hay bỏ chữ e không?','runing → running'],
-s:['Quên hoặc thừa -s','Con xem lại đuôi -s của động từ.','She like → She likes'],
+s:['Quên hoặc thừa -s','Con xem lại đuôi -s. Chủ ngữ có phải he, she, it không? Trước động từ đã có do, does, did hay can chưa?','She like → She likes'],
 other:['Lỗi khác','','']};
 const MOM=['Ba mẹ nói "The cat sleeping." rồi chờ con bắt lỗi. Con đúng thì ba mẹ nói lại câu đúng.','Lúc ăn cơm, ba mẹ hỏi "What are you eating?" và để con hỏi lại ba mẹ.','Ba mẹ nhờ con dạy lại: "Khi nào thì động từ phải có -ing vậy con?"','Trước giờ ngủ, ba mẹ hỏi "What did you do today?" Con trả lời hai câu có động từ ở dạng "đã".','Ba mẹ nói "She was get up." và hỏi con: was có phải là "đã" không?','Ba mẹ và con cùng tưới cây. Con tả việc đang làm bằng tiếng Anh.','Con làm thầy giáo: nói một câu sai để ba mẹ sửa.','Ba mẹ chỉ vào một người trong nhà, con nói người đó đang làm gì.','Ba mẹ đọc một bài trong nhật ký, khen đúng một điều cụ thể và chọn một lỗi để sửa.','Hai anh em đố nhau: một bạn diễn tả hành động, bạn kia nói câu "You are …ing".'];
 
