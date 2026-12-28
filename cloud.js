@@ -13,7 +13,8 @@ export async function connect(cfg){
   async logout(){await Promise.race([F.waitForPendingWrites(db),new Promise((_,no)=>setTimeout(()=>no(new Error('offline')),6000))]);await U.signOut(auth);try{await F.terminate(db);await F.clearIndexedDbPersistence(db)}catch{}},
   store:{cloud:true,
    watch:(cb,err)=>F.onSnapshot(me(),s=>cb(s.exists()?[{...s.data(),id:'vuon'}]:[],s.metadata.fromCache),err),
-   put:(id,s)=>F.setDoc(me(),s),
+   /* Kèm email để người quản trị biết vườn nào của tài khoản nào */
+   put:(id,s)=>F.setDoc(me(),{...s,mail:auth.currentUser.email||''}),
    diary:(id,cb,err)=>F.onSnapshot(dia(),s=>cb(s.docs.map(d=>d.data())),err),
    putD:(id,e)=>F.setDoc(F.doc(dia(),e.id),e),
    async del(id){const s=await F.getDocs(dia());await Promise.all(s.docs.map(d=>F.deleteDoc(d.ref)));await F.deleteDoc(me())}}}}

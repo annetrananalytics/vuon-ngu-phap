@@ -22,7 +22,7 @@ const guest={cloud:false,cb:null,db:null,all:()=>ls.get('vuonKhach',{kids:{},dia
 let S=fresh(),D=[],store=null,kid='',kids=[],cloud=null,user=null,offKids=null,offD=null,tts=null,where='load',warn='';
 const fail=e=>{console.warn(e);warn=e?.code==='permission-denied'?'Tài khoản này chưa được phép lưu. Ba mẹ báo người quản trị trang nhé.':'Chưa lưu được tiến độ. Ba mẹ kiểm tra mạng và bộ nhớ trình duyệt nhé.';const n=$('#warn');if(n){n.textContent=warn;n.hidden=false}};
 const strip=o=>{const x=clone(o);delete x.id;delete x.draft;return x};
-const save=()=>{if(!kid)return;S.t=Date.now();const x=strip(S),i=kids.findIndex(k=>k.id===kid);if(i>=0)kids[i]={id:kid,...x};store.put(kid,x).then(()=>{warn=''}).catch(fail)};
+const save=()=>{if(!kid)return;unsaved=0;S.t=Date.now();const x=strip(S),i=kids.findIndex(k=>k.id===kid);if(i>=0)kids[i]={id:kid,...x};store.put(kid,x).then(()=>{warn=''}).catch(fail)};
 const saveDiary=e=>{const i=D.findIndex(x=>x.id===e.id);i<0?D.unshift(e):D[i]=e;return store.putD(kid,clone(e)).catch(fail)};
 /* Máy khác vừa học xong thì nhận bản mới hơn, chỉ khi con đang ở vườn */
 const adopt=()=>{const r=kids.find(k=>k.id===kid);if(r&&r.t>S.t){S={...fresh(),...clone(r)};delete S.id;return true}};
@@ -42,6 +42,15 @@ const claudeStore=db=>{let busy=0,wait=null;const put=async(id,x)=>{if(busy){wai
  return{cloud:true,claude:true,put,watch:(cb,err)=>db.doc('garden/state').onSnapshot(s=>cb(s.exists?[{...clone(s.data()),id:'vuon'}]:[],s.metadata?.fromCache),err),
  diary:(id,cb,err)=>db.collection('diary').onSnapshot(s=>cb(s.docs.map(d=>clone(d.data()))),err),putD:(id,e)=>db.doc('diary/'+e.id).set(clone(e)),
  async del(){const s=await db.collection('diary').get();for(const d of s.docs)await db.doc('diary/'+d.id).delete();await db.doc('garden/state').delete()}}};
+
+/* Nhật ký học theo ngày: s giây, q số câu, k số câu đúng, n số buổi. Giữ 60 ngày gần nhất.
+   Chỉ tính giờ khi trang đang mở và con có chạm hoặc gõ trong 90 giây vừa rồi */
+const dkey=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const log=()=>{const L=S.log??={},k=dkey();if(!L[k]){L[k]={s:0,q:0,k:0,n:0};const o=Object.keys(L).sort();while(o.length>60)delete L[o.shift()]}return L[k]};
+const count=(q,k)=>{const l=log();l.q+=q;l.k+=k};
+let seenAt=0,unsaved=0;for(const e of['pointerdown','keydown','input'])addEventListener(e,()=>{seenAt=Date.now()},true);
+setInterval(()=>{if(kid&&!document.hidden&&Date.now()-seenAt<9e4&&!['load','login','kids','add'].includes(where)){log().s+=15;unsaved+=15}},15000);
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&kid&&unsaved>=15)save()});
 
 /* ---------- Âm thanh ---------- */
 let ac,mus;
@@ -112,7 +121,7 @@ function home(){
  const bed=c=>{const o=openCh(c),ts=inCh(c),tt=S.tests.filter(x=>x.k===c).sort((a,b)=>b.ok/b.n-a.ok/a.n)[0];
   if(!o)return`<div class="lock"><h3>${CH[c]}</h3><p>${ts.length} chủ điểm. Mở khi con qua bài thi ${CH[c-1].split(':')[0]}.</p></div>`;
   return`<h3>${CH[c]}</h3><div class="plots">${ts.map(x=>{const n=stage(x.id),a=get(x.id).an;return`<button class="plot ${x.id===t?.id?'on':''}" data-t="${x.id}"><div class="pp">${plant(n,plOf(x.id))}${a?animal(anStage(x.id),a,'still',S.pet?.tid===x.id?S.skin:0):''}</div><span>${x.name}</span><small>${n?STG(n,x.id):'Chưa gieo'}${dl.includes(x)?', chờ ôn':''}</small></button>`}).join('')}<button class="plot gatec ${nx.c===c?'on':''}" data-x="${c}" ${ready(c)||passed(c)?'':'disabled'}>${IC.gate}<span>${c===5?'Thi thử':'Bài thi '+CH[c].split(':')[0]}</span><small style="color:inherit">${passed(c)?'Đã qua, '+tt.ok+'/'+tt.n:tt?'Lần tốt nhất '+tt.ok+'/'+tt.n:ready(c)?'Sẵn sàng':'Luyện hết các luống để mở'}</small></button></div>`};
- screen('home',`<p id="warn" class="warn" role="status" ${warn?'':'hidden'}>${esc(warn)}</p><section id="scene" class="${h<5||h>=18?'night':h>=15?'eve':''}">${scene(h,S.drops,back,tall,put)}
+ screen('home',`<p id="warn" class="warn" role="status" ${warn?'':'hidden'}>${esc(warn)}</p>${store.cloud&&!store.claude&&ls.get('dongY',0)!==2?`<div class="warn" id="ntc"><b>Ba mẹ đọc giúp con:</b> người quản trị trang nay có trang xem email, ngày giờ học, tiến độ, câu sai và bài viết của các bé. Chi tiết nằm trong mục Tài khoản. <button id="nto" style="margin:6px">Ba mẹ đã đọc</button></div>`:''}<section id="scene" class="${h<5||h>=18?'night':h>=15?'eve':''}">${scene(h,S.drops,back,tall,put)}
  <div class="top"><h1>Vườn của ${esc(S.name)}</h1><div class="row"><button id="who">Tài khoản</button><span class="chip" title="Giọt nước">${IC.drop}${S.drops}</span><span class="chip" title="Tia nắng">${IC.sun}${S.suns}</span><button id="diary">Nhật ký</button><button id="mom">Góc của ba mẹ</button></div></div>
  <div class="mid"><button id="pet" aria-label="${S.pet?'Chạm để xem '+esc(S.pet.name)+' làm gì':'Quả trứng'}">${animal(ps,S.pet?.kind||'duck','',S.skin)}</button><div class="say">
  ${S.msg?`<p class="leaf"><small>Lời nhắn của ba mẹ</small><br>${esc(S.msg)}</p>`:''}
@@ -121,7 +130,7 @@ function home(){
  <section class="beds"><div class="row" style="justify-content:space-between"><h2>Khu vườn</h2>${dn?`<small>Thêm ${dn[0]-S.drops} giọt nước nữa, vườn có ${dn[1]}.</small>`:''}</div>
  ${S.tests.some(x=>x.k==='in')?'':`<div class="lock"><p>Con làm bài khởi động để biết nên bắt đầu từ đâu nhé. Phần nào con vững rồi, cây sẽ mọc sẵn.</p><button id="in0" style="margin-top:10px">${S.ex?.k==='in'?'Làm tiếp bài khởi động':'Làm bài khởi động'}</button></div>`}
  ${[1,2,3,4,5].map(bed).join('')}</section>`);
- $('#go').onclick=()=>t?start(t):gateTest(nx.c);$('#mom').onclick=gate;$('#diary').onclick=diary;$('#who').onclick=account;if($('#in0'))$('#in0').onclick=()=>test('in');
+ if($('#nto'))$('#nto').onclick=()=>{ls.set('dongY',2);$('#ntc').remove()};$('#go').onclick=()=>t?start(t):gateTest(nx.c);$('#mom').onclick=gate;$('#diary').onclick=diary;$('#who').onclick=account;if($('#in0'))$('#in0').onclick=()=>test('in');
  app.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{const x=T(b.dataset.t);get(x.id).an?plot(x):start(x)});
  app.querySelectorAll('[data-x]').forEach(b=>b.onclick=()=>gateTest(+b.dataset.x));
  $('#pet').onclick=()=>{if(!ps){$('#line').textContent='Quả trứng lắc nhẹ. Bên trong có tiếng động!';fx.again();return}act=(act+1)%petSk();const k=ANI[S.pet.kind].sk[act];$('#pet').innerHTML=animal(ps,S.pet.kind,k[0],S.skin);$('#line').innerHTML=doing(S.pet.name,k);speak(`${S.pet.name} is ${k[1]}.`)};
@@ -153,17 +162,17 @@ const tip=id=>{const t=T(id),f=flower(id);return[ 'Con chọn cây và bạn th�
 
 /* ---------- Đăng nhập, chọn bé ---------- */
 const box=(w,h)=>screen(w,`<section id="play"><div class="card">${h}</div></section>`);
-const RIENG=`<details><summary>Trang này lưu những gì?</summary><p>Tên gọi của bé, tiến độ học, các câu làm sai và bài viết của bé. Google cho trang biết tên và email của tài khoản đăng nhập.</p><p>Mỗi tài khoản chỉ mở được dữ liệu của mình. Người quản trị trang về mặt kỹ thuật có thể xem dữ liệu, và không dùng vào việc nào khác ngoài vận hành game. Trang không có quảng cáo và không theo dõi.</p><p>Ba mẹ nên dùng tên gọi ở nhà, không ghi họ tên đầy đủ, trường lớp hay địa chỉ. Ba mẹ xóa dữ liệu của bé bất cứ lúc nào trong Góc của ba mẹ.</p></details>`;
+const RIENG=`<details><summary>Trang này lưu những gì?</summary><p>Tên gọi của bé, tiến độ học, các câu làm sai và bài viết của bé. Google cho trang biết tên và email của tài khoản đăng nhập.</p><p>Trang cũng ghi ngày học, số phút học và số câu đã làm.</p><p>Mỗi tài khoản chỉ mở được dữ liệu của mình. Riêng người quản trị trang xem được email, tên gọi, ngày giờ học, tiến độ, câu sai và bài viết của các bé, để hỗ trợ và cải tiến game. Trang không có quảng cáo và không chuyển dữ liệu cho ai khác.</p><p>Ba mẹ nên dùng tên gọi ở nhà, không ghi họ tên đầy đủ, trường lớp hay địa chỉ. Ba mẹ xóa dữ liệu của bé bất cứ lúc nào trong Góc của ba mẹ.</p></details>`;
 const inApp=/FBAN|FBAV|Instagram|Zalo|Line\/|MicroMessenger|TikTok/i.test(navigator.userAgent);
 function loginPage(note=''){
  const has=Object.keys(guest.all().kids).length;
  box('login',`<div style="max-width:300px;justify-self:center;width:70%">${animal(3,'swan')}</div><h1 style="text-align:center">Khu vườn ngữ pháp</h1><p style="text-align:center">Trồng cây, nuôi thú và học ngữ pháp tiếng Anh từ Starters đến Flyers.</p>
  ${inApp?`<div class="bug"><b>Ba mẹ mở trang bằng Chrome hoặc Safari nhé.</b><p>Google không cho đăng nhập bên trong Zalo hay Facebook. Ba mẹ chép địa chỉ này rồi dán vào trình duyệt:</p><p class="ov"><b>${esc(location.href.split('#')[0])}</b></p><button id="cp">Chép địa chỉ</button></div>`:''}
- ${cloud?`<label class="ck" for="ag"><input type="checkbox" id="ag" ${ls.get('dongY',false)?'checked':''}>Ba mẹ hoặc người giám hộ đã đọc phần "Trang này lưu những gì" và đồng ý cho con lưu tiến độ học ở đây.</label><button class="go" id="gg">Đăng nhập bằng Google</button>`:`<p class="bug">${typeof firebaseConfig==='undefined'?'File config.js đang bị lỗi. Người quản trị trang dán lại khối firebaseConfig nhé.':firebaseConfig.projectId?'Chưa kết nối được tới Google. Ba mẹ kiểm tra mạng rồi tải lại trang.':'Trang chưa nối với Firebase, nên chỉ chơi thử được trên máy này.'}</p>`}
+ ${cloud?`<label class="ck" for="ag"><input type="checkbox" id="ag" ${ls.get('dongY',0)===2?'checked':''}>Ba mẹ hoặc người giám hộ đã đọc phần "Trang này lưu những gì" và đồng ý cho con lưu tiến độ học ở đây.</label><button class="go" id="gg">Đăng nhập bằng Google</button>`:`<p class="bug">${typeof firebaseConfig==='undefined'?'File config.js đang bị lỗi. Người quản trị trang dán lại khối firebaseConfig nhé.':firebaseConfig.projectId?'Chưa kết nối được tới Google. Ba mẹ kiểm tra mạng rồi tải lại trang.':'Trang chưa nối với Firebase, nên chỉ chơi thử được trên máy này.'}</p>`}
  <button id="gs">${has?'Tiếp tục vườn chơi thử trên máy này':'Chơi thử, không đăng nhập'}</button><p id="lm" class="${note?'bug':''}" aria-live="polite">${esc(note)}</p>${RIENG}<p><small>${BAN}</small></p>`);
  $('#gs').onclick=()=>use(guest);
  if($('#cp'))$('#cp').onclick=async()=>{try{await navigator.clipboard.writeText(location.href.split('#')[0]);$('#cp').textContent='Đã chép'}catch{$('#cp').textContent='Ba mẹ nhấn giữ địa chỉ để chép'}};
- if($('#gg'))$('#gg').onclick=async()=>{const m=x=>{$('#lm').className='bug';$('#lm').textContent=x};if(!$('#ag').checked)return m('Con nhờ ba mẹ đọc và đánh dấu vào ô đồng ý trước nhé.');ls.set('dongY',true);
+ if($('#gg'))$('#gg').onclick=async()=>{const m=x=>{$('#lm').className='bug';$('#lm').textContent=x};if(!$('#ag').checked)return m('Con nhờ ba mẹ đọc và đánh dấu vào ô đồng ý trước nhé.');ls.set('dongY',2);
   try{await cloud.login()}catch(e){console.warn(e);if(where!=='login')return;m({'auth/popup-closed-by-user':'Cửa sổ đăng nhập đã đóng. Con bấm lại khi sẵn sàng.','auth/cancelled-popup-request':'Cửa sổ đăng nhập đã đóng. Con bấm lại khi sẵn sàng.','auth/popup-blocked':'Trình duyệt chặn cửa sổ đăng nhập. Ba mẹ cho phép cửa sổ bật lên rồi bấm lại.','auth/unauthorized-domain':'Địa chỉ trang này chưa được thêm vào Authorized domains của Firebase.','auth/operation-not-allowed':'Firebase chưa bật đăng nhập bằng Google.','auth/configuration-not-found':'Firebase chưa bật đăng nhập bằng Google.','auth/network-request-failed':'Mạng đang chập chờn. Ba mẹ thử lại nhé.'}[e.code]||'Chưa đăng nhập được. Ba mẹ chụp dòng này gửi người quản trị: '+[e?.code,e?.name,String(e?.message||e)].filter(Boolean).join(' | ').slice(0,300))}}}
 const footer=()=>`<div class="sec">${store.claude?'<p>Tiến độ đang được lưu theo tài khoản Claude.</p>':store.cloud?`<p class="ov">Đang đăng nhập: <b>${esc(user?.email)}</b></p><p>Bạn khác muốn học trên máy này thì đăng xuất trước, rồi bạn ấy đăng nhập bằng tài khoản Google của mình.</p><div class="row"><button id="lo">Đăng xuất</button><span id="lm" aria-live="polite"></span></div>`:`<p>Đang chơi thử. Tiến độ chỉ nằm trên trình duyệt này.</p><div class="row"><button id="lg">Đăng nhập để lưu lâu dài</button></div>`}${RIENG}<p><small>${BAN}</small></p></div>`;
 function wire(){
@@ -171,7 +180,7 @@ function wire(){
  if($('#lo'))$('#lo').onclick=async()=>{$('#lm').textContent='Đang gửi nốt tiến độ…';try{await cloud.logout();location.reload()}catch{if($('#lm'))$('#lm').textContent='Máy đang mất mạng, còn tiến độ chưa gửi. Con nối mạng rồi đăng xuất nhé.'}}}
 function account(){music(false);page('account',`<h1>Tài khoản</h1><div class="sec"><h2>Chuyển vườn cũ sang</h2><p>Dán bản sao lưu vào đây. Vườn cũ sẽ thay vườn đang có trên tài khoản này.</p><label for="bu">Bản sao lưu<textarea id="bu" rows="3"></textarea></label><div class="row"><button id="im">Chuyển vườn cũ sang</button><span id="bm" aria-live="polite"></span></div></div>${footer()}`);wire();$('#im').onclick=nap}
 function nap(){try{const o=readBackup($('#bu').value.trim());S={...o.S,made:S.made||Date.now()};save();o.D.forEach(saveDiary);home()}catch{$('#bm').textContent='Bản sao lưu chưa đúng, chưa thay đổi gì. Ba mẹ chép lại toàn bộ nhé.'}}
-const BAN='Phiên bản 9';
+const BAN='Phiên bản 10';
 const newId=()=>'vuon';
 /* Đọc bản sao lưu, bỏ những phần không đúng dạng */
 const readBackup=t=>{const o=JSON.parse(t);if(o?.S?.v!==1||!Array.isArray(o.D))throw 0;return{S:{...fresh(),...strip(o.S),name:String(o.S.name||'Bé').slice(0,20)},D:o.D.filter(e=>e&&typeof e.x==='string'&&/^[\w-]{1,40}$/.test(e.id)).map(e=>({id:e.id,t:+e.t||0,p:String(e.p||''),q:String(e.q||'').slice(0,200),x:e.x.slice(0,900),c:String(e.c||'').slice(0,200)}))}};
@@ -213,7 +222,7 @@ function practice(){
 /* Hỏi lần lượt. ok = đúng trong hai lần thử */
 function run(step,qs,a,b,done,extra){
  const list=[...qs],res=[];let i=0,added=0;
- const nx=()=>{if(i>=list.length)return done(res);const q=list[i++];(q.k==='R'?askR:ask)(q,step,a+(b-a)*(i-1)/list.length,(tries,shown)=>{const ok=tries<=2&&!shown;res.push({q,ok,extra:q.extra});const r=S.q[q.id]??={r:0,w:0};if(ok){r.r++;r.w=Math.max(0,r.w-1);add(tries===1?2:1,tries>1?1:0)}else{r.w=2;if(extra&&added<2){const same=choose(q.t,30,[...list.map(x=>x.id)]).find(x=>x.k===q.k);if(same){added++;list.splice(i,0,{...same,extra:1})}}}save();nx()})};nx()}
+ const nx=()=>{if(i>=list.length)return done(res);const q=list[i++];(q.k==='R'?askR:ask)(q,step,a+(b-a)*(i-1)/list.length,(tries,shown)=>{const ok=tries<=2&&!shown;count(1,+ok);res.push({q,ok,extra:q.extra});const r=S.q[q.id]??={r:0,w:0};if(ok){r.r++;r.w=Math.max(0,r.w-1);add(tries===1?2:1,tries>1?1:0)}else{r.w=2;if(extra&&added<2){const same=choose(q.t,30,[...list.map(x=>x.id)]).find(x=>x.k===q.k);if(same){added++;list.splice(i,0,{...same,extra:1})}}}save();nx()})};nx()}
 const VN=/[àáảãạăằắẳẵặâầấẩẫậèéẻẽẹêềếểễệìíỉĩịòóỏõọôồốổỗộơờớởỡợùúủũụưừứửữựỳýỷỹỵđ]/i;
 const HEAD={C:'Chọn từ đúng',O:'Xếp thành câu: chạm vào từng từ theo thứ tự',F:'Bắt sâu: câu này có lỗi. Con sửa lại cho đúng.',S:'Mỗi ngày hay ngay bây giờ?',L:'Nhìn hình và viết câu "đang làm"'};
 function ask(q,step,pct,done){
@@ -283,7 +292,7 @@ function write(){
  $('#sv').onclick=keep;$('#sk').onclick=oral}
 function oral(){const s=pick(R.t.say);frame('Ba mẹ và con',94,`<h2>Con gọi ba mẹ lại đây nhé!</h2><p>Ba mẹ hỏi con câu này, con trả lời bằng miệng:</p><p class="big">${esc(s)}</p><p><small>Ba mẹ ơi: nếu con nói thiếu, ba mẹ chỉ cần đọc lại câu đúng một cách tự nhiên.</small></p><div class="row"><button class="go" id="a">Con nói rồi</button><button id="z">Hôm nay ba mẹ bận</button></div>`);$('#a').onclick=()=>{add(3,0);R.good.push('Con nói tiếng Anh với ba mẹ.');finish()};$('#z').onclick=()=>finish()}
 function finish(early){
- const t=R.t,id=t.id,p=get(id);S.n++;save();const st=stage(id),up=st>R.before,k=learned(id),nk=k>R.sk;
+ const t=R.t,id=t.id,p=get(id);S.n++;log().n++;save();const st=stage(id),up=st>R.before,k=learned(id),nk=k>R.sk;
  const sk=[0,10,25,45].findIndex((n,i)=>i&&S.suns>=n&&S.suns-R.suns<n),me=S.pet?.tid===id;
  screen('end',`<section id="play"><div class="card end"><h1>${early?'Hôm nay vậy là được rồi':'Tưới cây thôi!'}</h1><div class="t" id="tr">${plant(R.before,plOf(id))}</div><p id="tt">Con có thêm <b>${R.drops}</b> giọt nước${R.suns?` và <b>${R.suns}</b> tia nắng`:''}.</p><button class="go" id="wa">Tưới cây</button><div id="more" hidden style="display:grid;gap:14px;justify-items:center"></div></div></section>`);
  $('#wa').onclick=()=>{fx.water();$('#wa').hidden=true;setTimeout(()=>{if(where!=='end')return;(up||nk)&&fx.win();$('#tr').className='t grow';$('#tr').innerHTML=plant(st,plOf(id));$('#tt').innerHTML=(up?`<b>${plName(id)} lớn lên: ${STG(st,id).toLowerCase()}!</b> `:'')+tip(id);
@@ -321,7 +330,7 @@ function test(k){
   if(k==='in'&&E.c<4){const l=E.res.filter(r=>T(r.t).ch===E.c),ok=l.filter(r=>r.ok).length;if(ok>=l.length*.6){E.c++;E.ids.push(...inCh(E.c).map(t=>t.id+'~'+testQ(t).id));save();return test(k)}}
   return result()}
  const[tid,qid]=E.ids[i].split('~'),step=k===5?`Phần ${i+1} trên 7`:`Câu ${i+1}${k==='in'?'':' trên '+E.ids.length}`,pct=100*i/(k==='in'?27:E.ids.length);
- const put=(ok,n,bad)=>{E.res.push({t:tid,ok,n,bad});save();test(k)};
+ const put=(ok,n,bad)=>{count(n,ok);E.res.push({t:tid,ok,n,bad});save();test(k)};
  if(qid==='w')return testWrite(T(tid),step,pct,put);
  const q=byId(tid,qid);if(!q){E.ids.splice(i,1);save();return test(k)}
  if(q.k==='R')return askR({...q,test:1},step,pct,(c,bad,n)=>put(c,n,bad));
@@ -332,7 +341,7 @@ function testWrite(t,step,pct,put){const st=t.stories[3];
  $('#ck').onclick=()=>{const v=tx.value.trim(),n=words(v);if(VN.test(v)){$('#wc').textContent='Bàn phím đang bật tiếng Việt. Con chuyển sang EN rồi sửa lại nhé.';return}if(n<20&&!warned){warned=1;$('#wc').textContent=`Mới có ${n} từ, đề cần từ 20 từ. Nếu muốn nộp luôn, con bấm Nộp bài lần nữa.`;return}if(v)saveDiary({id:'d'+Date.now().toString(36),t:Date.now(),p:t.id,q:'Thi thử: viết truyện theo tranh',x:v,c:''});const ok=n>=20&&checkText(v).n>=3;put(ok?1:0,1,ok?[]:[{w:n+' từ',a:'Từ 20 từ, ít nhất 3 câu'}])}}
 function result(){
  const E=S.ex,k=E.k,ok=E.res.reduce((a,r)=>a+r.ok,0),n=E.res.reduce((a,r)=>a+r.n,0),before=k!=='in'&&passed(k),by={};E.res.forEach(r=>{const b=by[r.t]??=[0,0];b[0]+=r.ok;b[1]+=r.n});
- S.tests.unshift({k,ok,n,t:Date.now(),by:Object.entries(by).map(([t,b])=>({t,ok:b[0],n:b[1]}))});S.tests=S.tests.slice(0,30);S.ex=null;S.drops+=k==='in'?10:20;
+ S.tests.unshift({k,ok,n,t:Date.now(),by:Object.entries(by).map(([t,b])=>({t,ok:b[0],n:b[1]}))});S.tests=S.tests.slice(0,30);S.ex=null;log().n++;S.drops+=k==='in'?10:20;
  let msg='',grown=[];const weak=Object.entries(by).filter(([,b])=>b[0]<b[1]*.8).map(([t])=>T(t));
  if(k==='in'){for(const[id,b]of Object.entries(by))if(b[0]===b[1]){const p=P(id);if(!p.prac){Object.assign(p,{open:1,done:1,prac:1,due:day()+1+grown.length%4});grown.push(id)}}
   for(let c=1;c<5;c++){const l=inCh(c).filter(t=>by[t.id]);if(l.length&&l.filter(t=>by[t.id][0]).length>=l.length*.7)S.opn=Math.max(S.opn||2,c+1);else break}
@@ -378,6 +387,6 @@ function mom(){
 /* ---------- Khởi động ---------- */
 (async()=>{
  if(window.claude?.use){window.claude.use('tts').then(x=>{tts=x}).catch(()=>{});const slow=setTimeout(()=>use(guest),12000);let d=null;try{d=await window.claude.use('db')}catch{}clearTimeout(slow);return use(d?claudeStore(d):guest)}
- if(typeof firebaseConfig!=='undefined'&&firebaseConfig.projectId)try{const m=await import('./cloud.js?v=9');cloud=await m.connect(firebaseConfig);cloud.onUser(u=>{const same=user?.uid===u?.uid;user=u;if(u){if(!same||!store?.cloud)use(cloud.store)}else if(store!==guest)loginPage()});return}catch(e){console.warn(e);cloud=null}
+ if(typeof firebaseConfig!=='undefined'&&firebaseConfig.projectId)try{const m=await import('./cloud.js?v=10');cloud=await m.connect(firebaseConfig);cloud.onUser(u=>{const same=user?.uid===u?.uid;user=u;if(u){if(!same||!store?.cloud)use(cloud.store)}else if(store!==guest)loginPage()});return}catch(e){console.warn(e);cloud=null}
  loginPage()})();
 }
